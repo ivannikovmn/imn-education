@@ -205,6 +205,38 @@ Production deployment is implemented using a self-hosted GitHub Actions runner o
 
 The deployment architecture uses versioned releases and a shared directory for environment configuration and uploaded files. This keeps persistent application data separate from deployable code and allows releases to be switched independently.
 
+## AI Assistant (Prototype)
+
+An AI assistant prototype is being developed for IMN Education using a provider abstraction. This architecture is intended to support different AI providers without changing the core application logic.
+
+### Initial Setup
+
+- **AI Provider:** Ollama
+- **Model:** `mikhail-jr` (based on Qwen3 1.7B)
+- **Backend:** Node.js / Express
+- **Inference:** Local model running on a separate Windows PC, accessed over the local network.
+- **API:** REST
+
+The initial implementation uses local inference for development and prototyping without cloud API usage costs. Ollama connectivity and integration testing with the main backend are in progress.
+
+### Future OpenAI API Integration
+
+OpenAI API integration is planned for a later stage, when a commercial use case or sufficient project funding is established.
+
+The planned approach:
+
+1. Create an OpenAI API key.
+2. Install the official OpenAI Node.js SDK in the main backend.
+3. Implement and test the OpenAI provider.
+4. Configure the active provider through the `AI_PROVIDER` environment variable.
+
+Provider selection:
+
+- `AI_PROVIDER=ollama` — local inference using Ollama.
+- `AI_PROVIDER=openai` — cloud inference using OpenAI API.
+
+This approach keeps the AI integration flexible and allows switching between providers without rewriting the application logic.
+
 ## Stack
 
 - Docker
