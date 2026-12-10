@@ -7,6 +7,49 @@
 	},
 	"item": [
 		{
+			"name": "ai",
+			"item": [
+				{
+					"name": "chatAssistant",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{AUTH_TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prompt\": \"Какие у меня сейчас заявки на воркшопы и каков их статус?\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{END_POINT}}/api/ai/chat",
+							"host": [
+								"{{END_POINT}}"
+							],
+							"path": [
+								"api",
+								"ai",
+								"chat"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
 			"name": "auth",
 			"item": [
 				{
@@ -59,7 +102,7 @@
 								},
 								{
 									"key": "code",
-									"value": "IMNEducation1793702068719",
+									"value": "IMNEducation1796918052117",
 									"type": "text"
 								}
 							]

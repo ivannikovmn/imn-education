@@ -1,15 +1,16 @@
+
 const aiConfig = require('../config/ai-config');
 
-async function askAI(prompt) {
+async function askAI(prompt, context = {}) {
     switch (aiConfig.provider) {
         case 'ollama': {
             const { generateAnswer } = require('./ollama-provider');
-            return generateAnswer(prompt);
+            return generateAnswer(prompt, context);
         }
 
         case 'openai': {
             const { generateAnswer } = require('./openai-provider');
-            return generateAnswer(prompt);
+            return generateAnswer(prompt, context);
         }
 
         default:

@@ -1,4 +1,5 @@
 const { askAI } = require('./providers/ai-provider');
+const { getUserContext } = require('./services/user-context');
 
 const chat = async (req, res) => {
     const { prompt } = req.body;
@@ -16,7 +17,8 @@ const chat = async (req, res) => {
     }
 
     try {
-        const answer = await askAI(prompt.trim());
+        const context = await getUserContext(req.user.id);
+        const answer = await askAI(prompt.trim(), context);
 
         res.status(200).send({ answer });
     } catch (error) {
