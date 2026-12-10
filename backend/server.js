@@ -20,6 +20,7 @@ app.use(require('./app/resume/routes'))
 app.use(require('./app/vacancy/routes')) 
 app.use(require('./app/applies/routes')) 
 app.use(require('./app/certificate/routes'))
+app.use(require('./app/ai/routes'))
 
 const PORT = process.env.PORT || 3000;
 

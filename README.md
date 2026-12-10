@@ -211,13 +211,23 @@ An AI assistant prototype is being developed for IMN Education using a provider 
 
 ### Initial Setup
 
-- **AI Provider:** Ollama
-- **Model:** `mikhail-jr` (based on Qwen3 1.7B)
-- **Backend:** Node.js / Express
-- **Inference:** Local model running on a separate Windows PC, accessed over the local network.
-- **API:** REST
+The local Ollama integration with the main backend has been implemented and tested.
 
-The initial implementation uses local inference for development and prototyping without cloud API usage costs. Ollama connectivity and integration testing with the main backend are in progress.
+### AI API
+
+The backend provides an authenticated REST endpoint:
+
+- **POST** `/api/ai/chat`
+- **Authentication:** JWT (Passport)
+- **Request body:** `{ "prompt": "..." }`
+- **Response:** `{ "answer": "..." }`
+- **Input validation:** Empty messages and messages exceeding 2000 characters are rejected.
+
+The endpoint has been tested with the following results:
+
+- HTTP 200 - successful AI response.
+- HTTP 401 - unauthorized request without a valid JWT.
+- HTTP 400 - invalid or empty prompt.
 
 ### Future OpenAI API Integration
 
