@@ -207,45 +207,53 @@ The deployment architecture uses versioned releases and a shared directory for e
 
 ## AI Assistant (Prototype)
 
-An AI assistant prototype is being developed for IMN Education using a provider abstraction. This architecture is intended to support different AI providers without changing the core application logic.
+An AI assistant prototype is integrated into the IMN Education platform.
 
-### Initial Setup
+### Architecture
 
-The local Ollama integration with the main backend has been implemented and tested.
+The assistant uses a provider abstraction to support different language model providers.
 
-### AI API
+Current setup:
 
-The backend provides an authenticated REST endpoint:
+- **Frontend:** React chat widget integrated into the Next.js application.
+- **Backend:** Node.js / Express authenticated REST API.
+- **AI provider:** Ollama.
+- **Language model:** Custom Qwen-based model (`mikhail-jr`).
+- **User context:** Backend retrieves authorized participant data from PostgreSQL and passes it to the model.
 
-- **POST** `/api/ai/chat`
-- **Authentication:** JWT (Passport)
-- **Request body:** `{ "prompt": "..." }`
-- **Response:** `{ "answer": "..." }`
-- **Input validation:** Empty messages and messages exceeding 2000 characters are rejected.
+### Current Functionality
 
-The endpoint has been tested with the following results:
+- Interactive chat widget for authenticated participants.
+- Questions about IMN Education features and workflows.
+- Personalized answers based on the participant's applications and attendance statuses.
+- Backend authentication and access control using JWT.
+- Input validation and error handling.
 
-- HTTP 200 - successful AI response.
-- HTTP 401 - unauthorized request without a valid JWT.
-- HTTP 400 - invalid or empty prompt.
+### Local AI Infrastructure
 
-### Future OpenAI API Integration
+The current development environment uses:
 
-OpenAI API integration is planned for a later stage, when a commercial use case or sufficient project funding is established.
+- Ubuntu server for the Node.js / Express backend.
+- Windows PC for Ollama and local Qwen inference.
+- Local network communication between the backend and Ollama.
 
-The planned approach:
+Ollama API access is restricted through Windows Firewall to the authorized backend server.
 
-1. Create an OpenAI API key.
-2. Install the official OpenAI Node.js SDK in the main backend.
-3. Implement and test the OpenAI provider.
-4. Configure the active provider through the `AI_PROVIDER` environment variable.
+### Current Limitations
 
-Provider selection:
+- AI assistant access is currently restricted to authenticated participants.
+- Conversation history is not yet included in model requests.
+- Response quality and factual accuracy require further validation.
+- Streaming responses are not implemented yet.
 
-- `AI_PROVIDER=ollama` — local inference using Ollama.
-- `AI_PROVIDER=openai` — cloud inference using OpenAI API.
+### Future Development
 
-This approach keeps the AI integration flexible and allows switching between providers without rewriting the application logic.
+- Public assistant for visitors.
+- Dedicated assistant scenarios for workshop managers.
+- Conversation history and multi-turn interactions.
+- Improved response validation and contextual retrieval.
+- Streaming responses.
+- Optional OpenAI API provider integration.
 
 ## Stack
 
