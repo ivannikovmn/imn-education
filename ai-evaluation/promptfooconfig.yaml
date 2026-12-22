@@ -1,0 +1,9 @@
+description: IMN Education - Mikhail Jr. evaluation
+
+providers:
+  - file://provider.js
+
+prompts:
+  - "{{prompt}}"
+
+tests: file://datasets/promptfoo-tests.json
