@@ -38,3 +38,47 @@
 .row-header .col.desc img {
     transform: rotate(270deg);
 }
+.materials-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.materials-control-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.materials-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    user-select: none;
+}
+
+.materials-control.active {
+    font-weight: 700;
+}
+
+.materials-control img {
+    width: 15px;
+    height: 15px;
+}
+
+.materials-control.asc img {
+    transform: rotate(90deg);
+}
+
+.materials-control.desc img {
+    transform: rotate(270deg);
+}

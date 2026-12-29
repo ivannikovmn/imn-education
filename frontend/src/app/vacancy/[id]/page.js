@@ -66,6 +66,8 @@ export default function VacancyPage() {
     const applies = useSelector((state) => state.apply.applies)
 
     const [resumeId, setResume] = useState()
+    const [materialsOrder, setMaterialsOrder] = useState("newest")
+    const [materialsView, setMaterialsView] = useState("title")
     const selectedResumeId = resumeId ?? resumes[0]?.id
 
     useEffect(() => {
@@ -91,7 +93,21 @@ export default function VacancyPage() {
     }
 
     const isApplied = applies.some((item) => item.vacancyId === Number(id))
-    const materials = Array.isArray(vacancy.materials) ? vacancy.materials : []
+    const materials = (Array.isArray(vacancy.materials) ? vacancy.materials : [])
+        .map((item) =>
+            typeof item === "string"
+                ? { title: "", url: item }
+                : {
+                    title: item.title ?? "",
+                    url: item.url ?? ""
+                }
+        )
+
+    const hasMaterialTitles = materials.some((item) => item.title.trim())
+
+    const displayedMaterials = materialsOrder === "newest"
+        ? materials
+        : [...materials].reverse()
     const isEmployee = currentUser?.role?.name === 'employee'
     const isAuthor = currentUser?.id === vacancy.userId   
 
@@ -208,30 +224,73 @@ export default function VacancyPage() {
                     <section className="mt7 card-materials">
                         <h2>К воркшопу</h2>
 
-                        {materials.map((material, index) => {
-                            const embedUrl = getYouTubeEmbedUrl(material)
+                        <div className="materials-controls">
+                            <div className="materials-control-group">
+                                <button
+                                    type="button"
+                                    className={`materials-control ${materialsOrder === "newest" ? "active desc" : ""}`}
+                                    onClick={() => setMaterialsOrder("newest")}
+                                >
+                                    Новые сначала
+                                    {materialsOrder === "newest" && (
+                                        <Image src="/images/arrow-right.svg" alt="" width={15} height={15} />
+                                    )}
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className={`materials-control ${materialsOrder === "oldest" ? "active asc" : ""}`}
+                                    onClick={() => setMaterialsOrder("oldest")}
+                                >
+                                    Старые сначала
+                                    {materialsOrder === "oldest" && (
+                                        <Image src="/images/arrow-right.svg" alt="" width={15} height={15} />
+                                    )}
+                                </button>
+                            </div>
+
+                            {hasMaterialTitles && (
+                                <div className="materials-control-group">
+                                    <button
+                                        type="button"
+                                        className={`materials-control ${materialsView === "title" ? "active" : ""}`}
+                                        onClick={() => setMaterialsView("title")}
+                                    >
+                                        Названия
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className={`materials-control ${materialsView === "url" ? "active" : ""}`}
+                                        onClick={() => setMaterialsView("url")}
+                                    >
+                                        URL
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+
+                        {displayedMaterials.map((material, index) => {
+                            const embedUrl = getYouTubeEmbedUrl(material.url)
+                            const linkText = materialsView === "title" && hasMaterialTitles
+                                ? material.title
+                                : material.url
 
                             return (
-                                <div key={`${material}-${index}`} className="mtb4">
+                                <div key={`${material.url}-${index}`} className="mtb4">
                                     <p>
                                         <a
                                             className="link"
-                                            href={material}
+                                            href={material.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                         >
-                                            {material}
+                                            {linkText}
                                         </a>
                                     </p>
 
                                     {embedUrl && (
-                                        <div
-                                            style={{
-                                                position: 'relative',
-                                                width: '100%',                                                
-                                                aspectRatio: '16 / 9'
-                                            }}
-                                        >
+                                        <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9" }}>
                                             <iframe
                                                 src={embedUrl}
                                                 title={`Видео с воркшопа ${index + 1}`}
@@ -239,13 +298,7 @@ export default function VacancyPage() {
                                                 referrerPolicy="strict-origin-when-cross-origin"
                                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                                 allowFullScreen
-                                                style={{
-                                                    position: 'absolute',
-                                                    inset: 0,
-                                                    width: '100%',
-                                                    height: '100%',
-                                                    border: 0
-                                                }}
+                                                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
                                             />
                                         </div>
                                     )}

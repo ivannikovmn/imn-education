@@ -19,18 +19,43 @@ const validateVacancy = (req, res, next) => {
         try {
             const materials = JSON.parse(req.body.materials);
 
-            if (
-                !Array.isArray(materials) ||
-                !materials.every((item) => typeof item === 'string')
-            ) {
-                errors.materials = 'Материалы должны быть массивом ссылок';
-            } else if (
-                materials.some((item) => {
-                    const value = item.trim();
-                    return value && !/^https?:\/\/\S+$/i.test(value);
-                })
-            ) {
-                errors.materials = 'Укажите корректные ссылки, начиная с http:// или https://';
+            if (!Array.isArray(materials)) {
+                errors.materials = 'Материалы должны быть массивом';
+            } else {
+                const hasTitles = materials.some((item) =>
+                    typeof item === 'object' &&
+                    item !== null &&
+                    typeof item.title === 'string' &&
+                    item.title.trim()
+                );
+
+                const invalidMaterial = materials.some((item) => {
+                    const url = typeof item === 'string'
+                        ? item.trim()
+                        : typeof item?.url === 'string'
+                            ? item.url.trim()
+                            : '';
+
+                    const title = typeof item === 'object' && item !== null
+                        ? typeof item.title === 'string' ? item.title.trim() : ''
+                        : '';
+
+                    if (!url || !/^https?:\/\/\S+$/i.test(url)) {
+                        return true;
+                    }
+
+                    if (hasTitles && !title) {
+                        return true;
+                    }
+
+                    return false;
+                });
+
+                if (invalidMaterial) {
+                    errors.materials = hasTitles
+                        ? 'Укажите название и корректный URL для каждого материала'
+                        : 'Укажите корректные ссылки, начиная с http:// или https://';
+                }
             }
         } catch {
             errors.materials = 'Не удалось прочитать список материалов';

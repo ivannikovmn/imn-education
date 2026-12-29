@@ -11,13 +11,28 @@ const parseMaterials = (value) => {
     const materials = typeof value === 'string' ? JSON.parse(value) : value;
 
     if (!Array.isArray(materials)) {
-        throw new Error('Материалы должны быть массивом ссылок');
+        throw new Error('Материалы должны быть массивом');
     }
 
     return materials
-        .filter((item) => typeof item === 'string')
-        .map((item) => item.trim())
-        .filter(Boolean);
+        .map((item) => {
+            if (typeof item === 'string') {
+                return {
+                    title: '',
+                    url: item.trim(),
+                };
+            }
+
+            if (item && typeof item === 'object') {
+                return {
+                    title: typeof item.title === 'string' ? item.title.trim() : '',
+                    url: typeof item.url === 'string' ? item.url.trim() : '',
+                };
+            }
+
+            return null;
+        })
+        .filter((item) => item && item.url);
 };
 
 const createVacancy = async (req, res, next) => {

@@ -35,19 +35,31 @@ function EditVacancyForm({ vacancy, router, dispatch }) {
     const [address, setAddress] = useState(vacancy.address ?? "")
     const [materials, setMaterials] = useState(
         Array.isArray(vacancy.materials) && vacancy.materials.length
-            ? vacancy.materials
-            : [""]
+            ? vacancy.materials.map((item) =>
+                typeof item === "string"
+                    ? { title: "", url: item }
+                    : {
+                        title: item.title ?? "",
+                        url: item.url ?? ""
+                    }
+            )
+            : [{ title: "", url: "" }]
     )
     const [branding_photo, setBrandingPhoto] = useState(null)
 
-    const updateMaterial = (index, value) => {
+    const updateMaterial = (index, field, value) => {
         setMaterials((current) =>
-            current.map((item, i) => i === index ? value : item)
+            current.map((item, i) =>
+                i === index ? { ...item, [field]: value } : item
+            )
         )
     }
 
     const addMaterial = () => {
-        setMaterials((current) => [...current, ""])
+        setMaterials((current) => [
+            { title: "", url: "" },
+            ...current
+        ])
     }
 
     const removeMaterial = (index) => {
@@ -62,7 +74,12 @@ function EditVacancyForm({ vacancy, router, dispatch }) {
             description,
             event_date,
             address,
-            materials: materials.map((item) => item.trim()).filter(Boolean),
+            materials: materials
+                .filter((item) => item.url.trim())
+                .map((item) => ({
+                    title: item.title.trim(),
+                    url: item.url.trim()
+                })),
             branding_photo
         }, router))
     }
@@ -121,36 +138,48 @@ function EditVacancyForm({ vacancy, router, dispatch }) {
             </fieldset>
 
             <fieldset className="fieldset-vertical fieldset-md">
-                <label>Ссылки к воркшопу</label>
+                <label>Материалы к воркшопу</label>
+
                 {materials.map((material, index) => (
                     <div
                         key={index}
                         className="flex flex-ai-c"
                         style={{ gap: "8px", marginBottom: "8px" }}
                     >
-                        <input
-                            className="input"
-                            type="url"
-                            placeholder="https://..."
-                            value={material}
-                            onChange={(e) => updateMaterial(index, e.target.value)}
-                        />
+                        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "8px" }}>
+                            <input
+                                className="input"
+                                type="text"
+                                placeholder="Название (заполняется для всех материалов или ни для одного)"
+                                value={material.title}
+                                onChange={(e) => updateMaterial(index, "title", e.target.value)}
+                            />
+                            <input
+                                className="input"
+                                type="url"
+                                placeholder="https://..."
+                                value={material.url}
+                                onChange={(e) => updateMaterial(index, "url", e.target.value)}
+                            />
+                        </div>
+
                         <button
                             className="button button-secondary-bordered"
                             type="button"
                             onClick={() => removeMaterial(index)}
-                            aria-label="Удалить ссылку"
+                            aria-label="Удалить материал"
                         >
                             −
                         </button>
                     </div>
                 ))}
+
                 <button
                     className="button button-secondary-bordered"
                     type="button"
                     onClick={addMaterial}
                 >
-                    + Добавить ссылку
+                    + Добавить материал
                 </button>
             </fieldset>
 
