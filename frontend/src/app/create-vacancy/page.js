@@ -113,6 +113,14 @@ export default function CreateVacancy() {
                 <fieldset className="fieldset-vertical fieldset-md">
                     <label>Материалы к воркшопу</label>
 
+                    <button
+                        className="button button-secondary-bordered"
+                        type="button"
+                        onClick={addMaterial}
+                    >
+                        + Добавить материал
+                    </button>
+
                     {materials.map((material, index) => (
                         <div
                             key={index}
@@ -146,14 +154,6 @@ export default function CreateVacancy() {
                             </button>
                         </div>
                     ))}
-
-                    <button
-                        className="button button-secondary-bordered"
-                        type="button"
-                        onClick={addMaterial}
-                    >
-                        + Добавить материал
-                    </button>
                 </fieldset>
 
                 <fieldset className="fieldset-vertical">

@@ -140,6 +140,14 @@ function EditVacancyForm({ vacancy, router, dispatch }) {
             <fieldset className="fieldset-vertical fieldset-md">
                 <label>Материалы к воркшопу</label>
 
+                <button
+                    className="button button-secondary-bordered"
+                    type="button"
+                    onClick={addMaterial}
+                >
+                    + Добавить материал
+                </button>
+
                 {materials.map((material, index) => (
                     <div
                         key={index}
@@ -173,14 +181,6 @@ function EditVacancyForm({ vacancy, router, dispatch }) {
                         </button>
                     </div>
                 ))}
-
-                <button
-                    className="button button-secondary-bordered"
-                    type="button"
-                    onClick={addMaterial}
-                >
-                    + Добавить материал
-                </button>
             </fieldset>
 
             <fieldset className="fieldset-vertical">
